@@ -1,0 +1,330 @@
+:root {
+    --primary-color: #58cc02;
+    --primary-dark: #46a302;
+    --error-color: #ea2b2b;
+    --text-color: #3c3c3c;
+    --bg-color: #ffffff;
+    --border-color: #e5e5e5;
+    --listen-color: #1cb0f6;
+    --avatar-color: #ff9600;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #edeef0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    background-color: var(--bg-color);
+    width: 100%;
+    max-width: 450px;
+    height: 100vh;
+    max-height: 780px;
+    border: 2px solid var(--border-color);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    overflow: hidden;
+    position: relative;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+/* شاشة اختيار المستويات */
+.welcome-header {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: #fff;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.welcome-header h1 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 26px;
+}
+
+.total-xp {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #ff9600;
+    font-size: 18px;
+}
+
+.levels-grid {
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.level-card {
+    background-color: #ffc800;
+    border: none;
+    border-bottom: 5px solid #e0b000;
+    color: white;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.level-title-text {
+    font-size: 14px;
+    color: var(--text-color);
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* شريط الرأس والقلوب */
+.header {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    gap: 12px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #afafaf;
+    cursor: pointer;
+}
+
+.progress-bar-container {
+    flex-grow: 1;
+    background-color: var(--border-color);
+    height: 14px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background-color: var(--primary-color);
+    width: 0%;
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.hearts-container {
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+/* منطقة هندسة الشخصية الكرتونية */
+.character-zone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    gap: 15px;
+    background-color: #fcfcfc;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.character {
+    width: 70px;
+    height: 70px;
+    background-color: var(--avatar-color);
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 4px 0px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.eyes {
+    display: flex;
+    justify-content: space-between;
+    width: 40px;
+    position: absolute;
+    top: 22px;
+    left: 15px;
+}
+
+.eye {
+    width: 10px;
+    height: 10px;
+    background-color: #222;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.mouth {
+    width: 20px;
+    height: 8px;
+    background-color: #222;
+    border-radius: 0 0 10px 10px;
+    position: absolute;
+    bottom: 20px;
+    left: 25px;
+    transition: all 0.2s;
+}
+
+/* فقاعة الكلام */
+.speech-bubble {
+    background-color: white;
+    border: 2px solid var(--border-color);
+    border-radius: 15px;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-color);
+    position: relative;
+    max-width: 240px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    margin-top: -8px;
+    border-width: 8px;
+    border-style: solid;
+    border-color: transparent white transparent transparent;
+}
+
+/* فئات الأنيميشن الحركي */
+.happy-jump {
+    animation: jump-anim 0.5s ease 2;
+    background-color: #a6ff00 !important;
+}
+
+.sad-cry {
+    animation: cry-anim 0.4s ease 2;
+    background-color: #ff5252 !important;
+}
+
+@keyframes jump-anim {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px) scaleY(0.9); }
+}
+
+@keyframes cry-anim {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+/* شاشة الأسئلة والخيارات النمطية */
+.question-container {
+    padding: 15px 20px;
+    text-align: center;
+}
+
+.question-title {
+    color: #afafaf;
+    font-size: 16px;
+    margin: 0 0 8px 0;
+}
+
+.listen-btn {
+    background-color: var(--listen-color);
+    border: none;
+    border-bottom: 4px solid #1899d6;
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.prompt-text {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.options-container {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.option-btn {
+    background-color: #fff;
+    border: 2px solid var(--border-color);
+    border-bottom: 4px solid var(--border-color);
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text-color);
+    cursor: pointer;
+    text-align: right;
+}
+
+.option-btn.selected {
+    background-color: #ddf4ff;
+    border-color: #84d8ff;
+    color: #1899d6;
+}
+
+.input-container {
+    padding: 0 20px;
+    flex-grow: 1;
+}
+
+.input-container input {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.footer {
+    padding: 15px 20px;
+    border-top: 2px solid var(--border-color);
+    background-color: #fff;
+}
+
+.action-btn {
+    width: 100%;
+    background-color: var(--primary-color);
+    border: none;
+    border-bottom: 4px solid var(--primary-dark);
+    color: white;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.feedback-message {
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.feedback-message.correct { background-color: #d7ffb8; color: #58a700; }
+.feedback-message.incorrect { background-color: #ffdfe0; color: var(--error-color); }
+.hidden { display: none !important; }
